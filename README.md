@@ -7,7 +7,7 @@
 
 This is the software of the paper:
 
-> Kara K, Cakmak A. **miRBurden: personalized microRNA pathway burden scoring.**.
+> Kara K, Cakmak A. **miRBurden: personalized microRNA pathway burden scoring.**
 
 Across 42 cohorts and 18,102 people, miRBurden outperformed miRNA-level ridge regression, AutoML and 15 machine-learning classifiers trained on the same miRNAs on average, though not in every cohort. The tool tells you, with a paired test in the same folds, whether it does in yours. The code that reproduces every number of the paper is in the companion repository [mirburden-study](https://github.com/itu-bioinformatics-database-lab/mirburden-study). This repository is the tool for your own data. It runs the same computation as the paper; `tests/test_paper_equivalence.py` checks it against a verbatim copy of the paper's code.
 
