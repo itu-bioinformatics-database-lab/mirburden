@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mirburden"
+version = "1.0.0"
+description = "Personalized microRNA pathway burden scoring: learn how to score miRNA profiles onto pathways, per cohort, without leakage"
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [{ name = "Kaan Kara" }, { name = "Ali Cakmak", email = "ali.cakmak@itu.edu.tr" }]
+keywords = ["microRNA", "pathway", "burden score", "classification", "biomarker", "Alzheimer's disease", "cancer"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Intended Audience :: Science/Research",
+  "Topic :: Scientific/Engineering :: Bio-Informatics",
+  "Operating System :: OS Independent",
+]
+dependencies = [
+  "numpy>=1.23",
+  "pandas>=1.5",
+  "scipy>=1.9",
+  "scikit-learn>=1.1",
+  "matplotlib>=3.5",
+]
+
+[project.optional-dependencies]
+excel = ["openpyxl>=3.0"]
+test = ["pytest>=7"]
+
+[project.scripts]
+mirburden = "mirburden.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/itu-bioinformatics-database-lab/mirburden"
+Paper-code = "https://github.com/itu-bioinformatics-database-lab/mirburden-study"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+mirburden = ["data/*.tsv.gz"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
